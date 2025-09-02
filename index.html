@@ -223,7 +223,15 @@
         <section id="contact" class="py-20 reveal-on-scroll">
             <h2 class="text-5xl font-bold mb-12 text-center">Get in Touch</h2>
             <div class="max-w-xl mx-auto glassmorphism p-8 rounded-xl shadow-lg">
-                <form id="contact-form" class="space-y-6">
+                <!--
+                    -- HOW TO CONFIGURE THE CONTACT FORM --
+                    The form requires a backend service to work. A simple and free option is Formspree.
+                    1. Go to https://formspree.io and create an account.
+                    2. Create a new form to get your unique form URL.
+                    3. Replace the 'YOUR_FORMSPREE_URL' placeholder below with your URL.
+                    The 'name' attributes on the inputs (name="name", name="email", etc.) are what Formspree uses to send you the data.
+                -->
+                <form id="contact-form" action="https://formspree.io/f/xqaddonb" method="POST" class="space-y-6">
                     <div class="relative">
                         <input type="text" id="name" name="name" class="w-full bg-transparent border-b-2 border-gray-500 py-3 focus:outline-none focus:border-purple-400 transition-colors floating-label-input" placeholder=" " required>
                         <label for="name" class="absolute top-3 left-0 text-gray-400 floating-label">Name</label>
