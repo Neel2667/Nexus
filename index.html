@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Digital</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Payhip Buy Button Script -->
+    <script src="https://payhip.com/payhip.js"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0A0C16;
+            --primary-purple: #8B5CF6;
+            --accent-pink: #EC4899;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        body::-webkit-scrollbar {
+            width: 10px;
+        }
+        body::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: var(--primary-purple);
+            border-radius: 20px;
+            border: 2px solid var(--dark-bg);
+        }
+
+        /* Global Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: white; }
+        }
+
+        @keyframes gradient-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .typewriter h1 {
+            overflow: hidden; /* Ensures the content is not revealed until the animation */
+            white-space: nowrap; /* Keeps the content on a single line */
+            animation: 
+                typewriter 2s steps(40, end),
+                blink-caret .75s step-end infinite;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899, #3B82F6);
+            background-size: 200% 200%;
+            animation: gradient-move 10s ease infinite;
+        }
+
+        .glassmorphism {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Carousel CSS */
+        .carousel-container {
+            overflow: hidden;
+        }
+        .carousel-item {
+            min-width: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-nav button {
+            transition: transform 0.3s ease;
+        }
+        .carousel-nav button:hover {
+            transform: scale(1.2);
+        }
+
+        /* Floating Label CSS */
+        .floating-label-input:not(:placeholder-shown) + .floating-label,
+        .floating-label-input:focus + .floating-label {
+            transform: translateY(-1.2rem) scale(0.8);
+            color: var(--primary-purple);
+            font-weight: 600;
+        }
+        .floating-label {
+            transition: all 0.2s ease-in-out;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Sticky Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 transform translate-y-0 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#hero" class="text-3xl font-bold transition-transform hover:scale-110 active:scale-95">
+                Nexus<span class="text-purple-400">.</span>
+            </a>
+            <div class="flex items-center space-x-6">
+                <a href="#products" class="nav-link relative group">
+                    Products
+                    <span class="underline-animate absolute bottom-0 left-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#testimonials" class="nav-link relative group">
+                    Reviews
+                    <span class="underline-animate absolute bottom-0 left-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#contact" class="nav-link relative group">
+                    Contact
+                    <span class="underline-animate absolute bottom-0 left-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <!-- Cart icon and sidebar have been removed as Payhip handles all checkout logic -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="relative h-screen flex flex-col justify-center items-center text-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Animated Gradient Background -->
+            <div class="absolute inset-0 gradient-bg opacity-30"></div>
+        </div>
+        <div class="z-10 relative px-4">
+            <div class="typewriter max-w-4xl mx-auto">
+                <h1 class="text-6xl md:text-8xl font-bold mb-4 whitespace-nowrap overflow-hidden border-r-4 border-r-white">Download. Create. Succeed.</h1>
+            </div>
+            <p class="text-xl md:text-2xl mt-8 mb-12 animate-fadeIn" style="animation-delay: 2s;">Your one-stop shop for high-quality digital products.</p>
+            <a href="#products" class="inline-block px-8 py-4 bg-white text-gray-900 font-bold rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 hover:bg-gray-200 active:scale-95 animate-fadeIn" style="animation-delay: 2.2s;">Explore Products</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-20">
+
+        <!-- Products Section -->
+        <section id="products" class="py-20">
+            <h2 class="text-5xl font-bold mb-12 text-center reveal-on-scroll">Featured Products</h2>
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+                <!-- Products will be dynamically loaded here by JS -->
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 bg-gray-800 rounded-2xl glassmorphism reveal-on-scroll">
+            <h2 class="text-5xl font-bold mb-12 text-center">What Our Customers Say</h2>
+            <div class="relative carousel-container max-w-4xl mx-auto">
+                <div id="testimonials-carousel" class="flex transition-transform duration-500 ease-in-out">
+                    <!-- Testimonials will be dynamically added here -->
+                </div>
+                <div class="carousel-nav absolute inset-y-0 flex items-center justify-between w-full p-4">
+                    <button id="prev-btn" class="text-white text-3xl opacity-50 hover:opacity-100 transition-opacity">&lt;</button>
+                    <button id="next-btn" class="text-white text-3xl opacity-50 hover:opacity-100 transition-opacity">&gt;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof / CTA Section -->
+        <section class="py-20 text-center reveal-on-scroll">
+            <div class="bg-gray-800 glassmorphism rounded-2xl p-12 max-w-4xl mx-auto">
+                <p class="text-4xl font-bold text-transparent bg-clip-text gradient-bg mb-4 animate-fadeIn" style="animation-delay: 0.5s;">10,000+ happy creators & counting!</p>
+                <p class="text-xl mb-8 animate-fadeIn" style="animation-delay: 0.8s;">Join a community of designers, developers, and artists. What will you create today?</p>
+                <a href="#products" class="inline-block px-8 py-4 bg-white text-gray-900 font-bold rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 active:scale-95 animate-fadeIn" style="animation-delay: 1s;">Shop Our Best Sellers</a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 reveal-on-scroll">
+            <h2 class="text-5xl font-bold mb-12 text-center">Get in Touch</h2>
+            <div class="max-w-xl mx-auto glassmorphism p-8 rounded-xl shadow-lg">
+                <form id="contact-form" class="space-y-6">
+                    <div class="relative">
+                        <input type="text" id="name" name="name" class="w-full bg-transparent border-b-2 border-gray-500 py-3 focus:outline-none focus:border-purple-400 transition-colors floating-label-input" placeholder=" " required>
+                        <label for="name" class="absolute top-3 left-0 text-gray-400 floating-label">Name</label>
+                    </div>
+                    <div class="relative">
+                        <input type="email" id="email" name="email" class="w-full bg-transparent border-b-2 border-gray-500 py-3 focus:outline-none focus:border-purple-400 transition-colors floating-label-input" placeholder=" " required>
+                        <label for="email" class="absolute top-3 left-0 text-gray-400 floating-label">Email</label>
+                    </div>
+                    <div class="relative">
+                        <textarea id="message" name="message" rows="4" class="w-full bg-transparent border-b-2 border-gray-500 py-3 focus:outline-none focus:border-purple-400 transition-colors floating-label-input" placeholder=" " required></textarea>
+                        <label for="message" class="absolute top-3 left-0 text-gray-400 floating-label">Message</label>
+                    </div>
+                    <button type="submit" class="w-full gradient-bg text-white py-3 rounded-md font-bold transition-all duration-300 hover:scale-105 active:scale-95">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 glassmorphism py-12">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <p>&copy; 2025 Nexus Digital. All rights reserved.</p>
+            <div class="flex mt-6 md:mt-0 space-x-6">
+                <!-- Social Icons -->
+                <a href="#" class="text-white hover:text-purple-400 transition-transform duration-300 hover:scale-125" aria-label="Twitter">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.411 0-6.182 2.766-6.182 6.173 0 .485.056.958.17 1.41-5.145-.256-9.695-2.713-12.744-6.442-.533.91-.84 1.962-.84 3.088 0 2.146 1.096 4.022 2.766 5.122-.991-.031-1.92-.303-2.728-.752v.079c0 2.992 2.13 5.467 4.954 6.042-.518.142-1.063.216-1.621.216-.398 0-.783-.038-1.157-.11 4.719 3.738 10.743 4.965 14.394 4.965 17.214 0 26.621-14.288 26.621-26.618 0-.387-.01-.772-.031-1.156 1.821-1.31 3.394-2.915 4.646-4.757z"/></svg>
+                </a>
+                <a href="#" class="text-white hover:text-purple-400 transition-transform duration-300 hover:scale-125" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.626 4.919 4.851.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.583-.012-4.85-.07c-3.251-.149-4.771-1.626-4.919-4.851-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.267-.058 1.647-.07 4.85-.07zm0-2.163c-3.259 0-3.668.014-4.944.072-4.438.205-6.797 2.618-7.002 7.002-.058 1.277-.072 1.686-.072 4.944s.014 3.668.072 4.944c.205 4.384 2.618 6.798 7.002 7.002 1.277.058 1.686.072 4.944.072s3.668-.014 4.944-.072c4.384-.204 6.798-2.618 7.002-7.002.058-1.277.072-1.686.072-4.944s-.014-3.668-.072-4.944c-.204-4.384-2.618-6.798-7.002-7.002-1.277-.058-1.686-.072-4.944-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.44-.645 1.44-1.44s-.645-1.44-1.44-1.44z"/></svg>
+                </a>
+                <a href="#" class="text-white hover:text-purple-400 transition-transform duration-300 hover:scale-125" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.766s.784-1.766 1.75-1.766 1.75.79 1.75 1.766-.783 1.766-1.75 1.766zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Instructions & Configuration ---
+        // 
+        // 1. Add/Edit Products:
+        //    Modify the 'products' array below to add, edit, or remove items.
+        //    - 'id': A unique number for each product.
+        //    - 'name': The product title.
+        //    - 'price': The cost in USD.
+        //    - 'image': A URL for the product's preview image.
+        //    - 'payhipId': **CRITICAL** - The unique ID for this product from your Payhip dashboard.
+        //
+        // 2. Payhip Integration:
+        //    This site now uses Payhip's Buy Button. The custom cart and checkout
+        //    logic has been removed. Payhip handles everything from adding to cart
+        //    to payment and digital delivery.
+        //
+        // 3. To run this file:
+        //    Simply save the code as `index.html` and open it in any modern web browser.
+        //
+        // 4. To deploy:
+        //    Upload this single `index.html` file to a web hosting service like GitHub Pages or Netlify.
+        
+        // --- DATA (This replaces products.json) ---
+        const products = [
+            // IMPORTANT: Replace 'PAYHIP_PRODUCT_ID' with your actual Payhip product IDs.
+            { id: 1, name: "UI/UX Design Kit", price: 49.99, image: "https://placehold.co/400x400/EC4899/FFFFFF?text=UI+Kit", description: "A comprehensive design kit for stunning user interfaces.", payhipId: "PAYHIP_PRODUCT_ID_1" },
+            { id: 2, name: "Web Dev Icon Pack", price: 19.50, image: "https://placehold.co/400x400/3B82F6/FFFFFF?text=Icons", description: "Minimalist and modern icons for your next web project.", payhipId: "PAYHIP_PRODUCT_ID_2" },
+            { id: 3, name: "3D Asset Bundle", price: 75.00, image: "https://placehold.co/400x400/8B5CF6/FFFFFF?text=3D+Assets", description: "High-quality 3D models for games and animations.", payhipId: "PAYHIP_PRODUCT_ID_3" },
+            { id: 4, name: "E-book: Digital Nomad", price: 12.99, image: "https://placehold.co/400x400/F59E0B/FFFFFF?text=E-book", description: "A guide to building a business from anywhere in the world.", payhipId: "PAYHIP_PRODUCT_ID_4" },
+            { id: 5, name: "Code Snippet Library", price: 29.00, image: "https://placehold.co/400x400/22C55E/FFFFFF?text=Code+Snippets", description: "Boost your productivity with a collection of code snippets.", payhipId: "PAYHIP_PRODUCT_ID_5" },
+            { id: 6, name: "Motion Graphics Pack", price: 35.00, image: "https://placehold.co/400x400/EC4899/FFFFFF?text=Motion+Graphics", description: "Animated elements for video editors and content creators.", payhipId: "PAYHIP_PRODUCT_ID_6" }
+        ];
+
+        const testimonials = [
+            { text: "Nexus has the best digital assets I've ever used. My workflow is so much faster now!", author: "Jane Doe, Designer" },
+            { text: "The variety and quality of products are incredible. I found exactly what I needed.", author: "John Smith, Developer" },
+            { text: "Smooth checkout and instant download. A perfect user experience from start to finish.", author: "Sara Lee, Marketer" }
+        ];
+
+        // --- DOM Elements ---
+        const nav = document.getElementById('navbar');
+        const productGrid = document.getElementById('product-grid');
+        
+        // --- STATE ---
+        let currentSlide = 0;
+
+        // --- RENDER FUNCTIONS ---
+        function renderProducts() {
+            productGrid.innerHTML = '';
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = "product-card bg-gray-800 rounded-xl overflow-hidden shadow-lg reveal-on-scroll";
+                productCard.innerHTML = `
+                    <div class="overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover product-image transform transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-2">${product.name}</h3>
+                        <p class="text-gray-400 text-sm mb-4">${product.description}</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-bold text-white">$${product.price.toFixed(2)}</span>
+                            <!-- Payhip Buy Button -->
+                            <a href="#" data-payhip-id="${product.payhipId}" data-payhip-style="gradient" class="buy-button px-4 py-2 rounded-full font-bold transition-all duration-300 transform hover:scale-110 active:scale-95 text-white" style="background: linear-gradient(45deg, var(--primary-purple), var(--accent-pink));">
+                                Buy Now
+                            </a>
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        }
+        
+        function renderTestimonials() {
+            const carousel = document.getElementById('testimonials-carousel');
+            carousel.innerHTML = '';
+            testimonials.forEach(testimonial => {
+                const item = document.createElement('div');
+                item.className = "carousel-item p-8 text-center";
+                item.innerHTML = `
+                    <p class="text-xl italic mb-4">"${testimonial.text}"</p>
+                    <p class="font-bold text-lg text-purple-400">- ${testimonial.author}</p>
+                `;
+                carousel.appendChild(item);
+            });
+        }
+
+        function updateCarousel() {
+            const carousel = document.getElementById('testimonials-carousel');
+            if (carousel.children.length === 0) return;
+            const itemWidth = carousel.children[0].offsetWidth;
+            carousel.style.transform = `translateX(${-itemWidth * currentSlide}px)`;
+        }
+
+        // --- EVENT HANDLERS ---
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % testimonials.length;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + testimonials.length) % testimonials.length;
+            updateCarousel();
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderTestimonials();
+            
+            // Event listeners for carousel
+            document.getElementById('prev-btn').addEventListener('click', prevSlide);
+            document.getElementById('next-btn').addEventListener('click', nextSlide);
+            
+            // Intersection Observer for scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(element => {
+                observer.observe(element);
+            });
+        });
+        
+        // Sticky Navigation Bar
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > 50) {
+                nav.classList.add('glassmorphism', 'py-2');
+            } else {
+                nav.classList.remove('glassmorphism', 'py-2');
+            }
+            if (scrollTop > lastScrollTop) {
+                nav.classList.add('-translate-y-full');
+            } else {
+                nav.classList.remove('-translate-y-full');
+            }
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body>
+</html>
